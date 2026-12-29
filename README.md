@@ -6,7 +6,7 @@ Licensed under the [Apache License 2.0](LICENSE).
 
 ## What's Included
 
-13 skills covering the full development lifecycle:
+17 skills covering the full development lifecycle:
 
 | Skill | Invoke with | What it does |
 |-------|------------|--------------|
@@ -23,6 +23,10 @@ Licensed under the [Apache License 2.0](LICENSE).
 | good-review | `/good:good-review` | Holistic code review: correctness, security, design, quality |
 | good-pr | `/good:good-pr` | PR readiness, writing clear descriptions, communicating decisions |
 | good-sweep | `/good:good-sweep` | Proactive security and robustness audit — scan, triage, fix top issues |
+| good-check | `/good:good-check` | Deciding with focused questions, options and recommendations |
+| good-explain | `/good:good-explain` | Plain-language explanations that go deeper step by step |
+| good-rust | `/good:good-rust` | Type-driven design, errors, ownership, unsafe and async |
+| good-go | `/good:good-go` | Errors, concurrency, interfaces, resource safety |
 
 ## Install
 

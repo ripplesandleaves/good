@@ -25,6 +25,10 @@ By invoking this skill you are committing to apply all of the following Good plu
 | `good:good-pr` | Preparing or writing a pull request |
 | `good:good-writing` | Writing commit messages, comments, docs, or any developer text |
 | `good:good-sweep` | Auditing an existing codebase for security and robustness issues to fix proactively |
+| `good:good-check` | Facing a decision or unclear direction |
+| `good:good-explain` | Explaining a concept or code |
+| `good:good-rust` | Writing or reviewing Rust |
+| `good:good-go` | Writing or reviewing Go |
 
 ## How to Use
 
