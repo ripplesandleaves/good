@@ -17,8 +17,8 @@ description: Use when writing code that handles user input, authentication, auth
 
 ## Top Developer-Introduced Vulnerabilities
 
-### 1. Injection (SQL, Command, LDAP, Template, Path Traversal)
-Always use parameterized queries or prepared statements. Never concatenate user input into queries, commands, or templates. Resolve file paths and confirm they stay inside the allowed directory.
+### 1. Injection (SQL, Command, LDAP, Template, Path Traversal, XSS)
+Always use parameterized queries or prepared statements. Never concatenate user input into queries, commands, or templates. Resolve file paths and confirm they stay inside the allowed directory. Encode output for its context; never build HTML from user input (`innerHTML`, `dangerouslySetInnerHTML`).
 ```python
 # ❌
 query = f"SELECT * FROM users WHERE email = '{email}'"
@@ -28,7 +28,7 @@ cursor.execute("SELECT * FROM users WHERE email = %s", (email,))
 
 ### 2. Broken Authentication
 - Use established auth libraries — never roll your own
-- Hash passwords with bcrypt/argon2 (never MD5/SHA1)
+- Hash passwords with argon2id, scrypt or bcrypt — never a fast hash (MD5, SHA-1, plain SHA-256)
 - Enforce MFA for privileged access
 - Invalidate sessions on logout and password change
 - Issue a new session ID at login (prevents session fixation)
@@ -36,7 +36,7 @@ cursor.execute("SELECT * FROM users WHERE email = %s", (email,))
 ### 3. Sensitive Data Exposure
 - Never log passwords, tokens, PII, or payment data
 - Encrypt sensitive data at rest and in transit (TLS 1.2+)
-- Secrets in environment variables or vaults — never in code or git
+- Secrets in environment variables or vaults — never in code or git (`.env` files gitignored)
 
 ### 4. Broken Access Control
 - Enforce authorization server-side on every request
@@ -49,12 +49,6 @@ cursor.execute("SELECT * FROM users WHERE email = %s", (email,))
 - Security headers: CSP, HSTS, X-Frame-Options, X-Content-Type-Options
 - Dependency scanning in CI (outdated packages carry known CVEs)
 
-### 6. Secrets Management
-```
-❌ Never: hardcoded in source, committed to git, in logs
-✅ Always: environment variables, secret managers (Vault, AWS Secrets Manager), .env files gitignored
-```
-
 ## Security Review Checklist
 - [ ] All external input validated and sanitized
 - [ ] Parameterized queries used throughout
@@ -65,7 +59,7 @@ cursor.execute("SELECT * FROM users WHERE email = %s", (email,))
 
 ## Red Flags
 - `eval()` or `exec()` with user input
-- `SELECT *` with string concatenation
+- SQL built with string concatenation or f-strings
 - Credentials in source files or comments
 - HTTP (not HTTPS) for any sensitive data
 - `// TODO: add auth check`

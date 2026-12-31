@@ -1,7 +1,7 @@
 {
   "name": "good",
   "description": "High-impact software development best practices — 22 skills covering code, architecture, security, quality, writing, debugging, fixing, requirements, planning, review, PRs, codebase audits, decisions, explanations, Rust, Go, Swift, Kotlin, JavaScript, performance, and robustness.",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "author": {
     "name": "Andrea Ross",
     "email": "andrea@ripplesandleaves.ca"

@@ -37,17 +37,14 @@ This is the contract that proves the fix works.
 - Edge cases of the same root cause are considered (add tests if uncertain)
 
 ```python
-# Bug: function crashes when list is empty
-# ❌ Symptom fix — hides the error
-try:
-    return items[0]
-except IndexError:
-    return None
+# Bug: order total goes negative when a discount code is submitted twice
+# ❌ Symptom fix — hides the bad state where it shows up
+total = max(total, 0)
 
-# ✅ Root cause fix — handle the empty case explicitly
-if not items:
-    return None
-return items[0]
+# ✅ Root cause fix — reject the duplicate where it enters
+if code in cart.applied_codes:
+    raise DuplicateDiscount(code)
+cart.applied_codes.add(code)
 ```
 
 ### 4. Verify
@@ -63,12 +60,13 @@ return items[0]
 ## Hotfix / Under Pressure
 
 When speed matters:
-1. **Smallest safe change** — the change that stops the bleeding with minimum blast radius
-2. **Ship, then follow up** — the hotfix buys time for the correct fix
-3. **Open a follow-up immediately** — don't let the hotfix become permanent
-4. **Communicate** — what failed, what the temporary fix does, what the permanent fix will be
+1. **Mitigate first** — roll back or switch off the suspect change if you can; that needs no root cause
+2. **Otherwise, smallest safe change** — stop the bleeding with minimum blast radius
+3. **Ship, then follow up** — the hotfix buys time for the correct fix
+4. **Open a follow-up immediately** — don't let the hotfix become permanent
+5. **Communicate** — what failed, what the temporary fix does, what the permanent fix will be
 
-Do not skip diagnosis under pressure. Guessing under pressure is how outages get extended.
+A forward fix still needs diagnosis. Guessing under pressure is how outages get extended.
 
 ## Quality Gates
 Align fix with `good:good-code` — a fix that introduces its own smell is a liability.

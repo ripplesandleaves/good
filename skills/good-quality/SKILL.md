@@ -23,7 +23,7 @@ When [action]
 Then [observable outcome]
 ```
 
-- One assertion per test where practical; test one behavior per test
+- One behavior per test; several assertions on that one outcome are fine
 - Tests must be deterministic — flaky tests are worse than no tests
 - Don't mock what you don't own; prefer real implementations at integration boundaries
 
@@ -31,12 +31,7 @@ Then [observable outcome]
 
 ## Code Review
 
-**Review for:** correctness first, then design, then style.
-
-- Read the diff as a change to a living system, not code in isolation
-- Ask: does this do what it says? does it break anything? is it safe? is it maintainable?
-- Distinguish blocking issues (bugs, security, wrong behavior) from suggestions (style, preference)
-- Approve when you'd be comfortable owning the code, not when it's perfect
+See `good:good-review`.
 
 ## CI/CD
 
@@ -59,10 +54,10 @@ A feature is done when:
 - [ ] CI green
 - [ ] Reviewed and approved
 - [ ] Logging and error handling appropriate
-- [ ] Deployed to staging and smoke tested
+- [ ] Verified in a real environment (staging or equivalent)
 
 ## Red Flags
 - Merging with failing tests ("I'll fix it in a follow-up")
-- Tests added after a bug reaches production
+- Tests written only after bugs reach production
 - No observability in a new service
 - "Works on my machine" as an acceptance criterion

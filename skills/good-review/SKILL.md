@@ -11,7 +11,7 @@ Find problems before they reach production. Improve the code. Strengthen the tea
 
 ## Review Order
 
-Review from outermost to innermost:
+Read the diff as a change to a living system, not code in isolation. Review from outermost to innermost:
 
 1. **Does this solve the right problem?** Does the change match the stated goal?
 2. **Correctness** — does it do what it says? Are there bugs, edge cases, or error paths missed?
@@ -50,7 +50,8 @@ Review from outermost to innermost:
 | Error handling | What happens when things fail? Are errors surfaced or swallowed? |
 | Security | Does this handle untrusted input safely? Any secrets exposed? |
 | Tests | Is the behavior tested, not just the implementation? Do tests cover the non-trivial paths? |
-| Performance | Any N+1 queries, unbounded loops, or memory issues in hot paths? |
+| Performance | Any N+1 queries, unbounded loops, or memory issues in hot paths? (→ `good:good-performance`) |
+| Failure | Timeouts, safe retries, partial writes, limits? (→ `good:good-robustness`) |
 | Dependencies | Are new dependencies justified? Are they trusted and maintained? |
 
 ## Approving
@@ -64,3 +65,4 @@ If you have only suggestions (no blocking issues), approve with suggestions and 
 - Blocking on style preferences without a linter rule to enforce them
 - Feedback that only says what's wrong, not what to do
 - Reviewing only the happy path
+- "LGTM" with no comments on a complex change

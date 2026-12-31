@@ -29,6 +29,8 @@ Apply `good:good-writing` — plain language, active voice, one idea per sentenc
 
 ### Required sections
 
+Use the repository's PR template if it has one, and make sure it covers these.
+
 **What this does** — one to three sentences, in plain language. What is the user/system behavior change? Not what files changed.
 ```
 This adds rate limiting to the public API. Unauthenticated requests are now capped at 100/hour per IP.
@@ -73,5 +75,4 @@ Reviewers can disagree with your decision; they can't engage with a decision the
 - PR title is the branch name
 - Description is empty or says "see ticket"
 - 1000-line diff with one sentence of context
-- "LGTM" from a reviewer with no comments on a complex change
 - PR open for weeks without a merge or a close

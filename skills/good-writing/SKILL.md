@@ -38,7 +38,7 @@ Only comment when:
 
 ## Commit Messages
 
-Format: `<type>: <what changed and why in plain English>`
+Follow the repository's existing convention. If there is none: `<type>: <what changed, in plain English>`
 
 Types: `feat`, `fix`, `refactor`, `test`, `docs`, `chore`
 

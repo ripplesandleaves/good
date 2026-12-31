@@ -9,11 +9,11 @@ description: Use when auditing an existing codebase for security, performance, a
 
 A workflow, not a checklist: what to look for lives in `good:good-security`, `good:good-performance`, and `good:good-robustness`.
 
-Orchestrates a parallel subagent scan of an existing codebase, triages findings by severity, and fixes the top issues worth fixing. Accepts an optional count: `/good:good-sweep 5` fixes the top 5 qualifying issues. Without a count, fixes all critical and high issues.
+Orchestrates a parallel subagent scan of an existing codebase, triages findings by severity, and fixes the top issues worth fixing. Accepts an optional count: `/good:good-sweep 5` fixes the top 5 qualifying issues. Without a count, fixes all critical and high issues; medium issues are fixed only when a count reaches them.
 
 ## Severity Model
 
-Priority = **blast radius × likelihood**. Only medium or higher severity is acted on; lower-severity findings are reported but not fixed.
+Priority = **blast radius × likelihood**. Only medium or higher severity is ever fixed; lower-severity findings are reported.
 
 | Severity | Definition | Fix when |
 |----------|------------|----------|
@@ -42,7 +42,7 @@ Each returns a list of issues with: file path, line range, severity, blast radiu
 
 1. Merge findings from all three subagents; deduplicate overlaps
 2. Rank by severity, then blast radius, then likelihood
-3. **Diminishing returns check:** If no medium-or-higher issues exist, report the full list with reasoning and stop — the cost of fixing low-severity issues (PR noise, regression risk) exceeds the benefit
+3. **Diminishing returns check:** If nothing meets the bar (high without a count, medium with one), report the full list with reasoning and stop — the cost of fixing issues below the bar (PR noise, regression risk) exceeds the benefit
 4. Apply the count: take the top N issues from the ranked list
 
 Do not attempt to fix issues where the root cause is architectural (wrong boundaries, circular dependencies, shared mutable global state). Flag these with a note and skip them — architectural sweeps require `good:good-architecture` and deliberate design work, not point fixes.
@@ -68,17 +68,22 @@ Apply `good:good-pr` to write the description:
 - How each fix was verified
 - What was found but not fixed, and why (too architectural, below the bar, or outside the count)
 
-## Diminishing Returns — Stop and Report When
+## Diminishing Returns
 
-- All remaining issues are below medium severity
-- Fixing an issue requires architectural change
+**Skip an issue and report it when:**
+
+- Fixing it requires architectural change
 - The blast radius of the fix (risk of regression) exceeds the blast radius of the issue
+
+**Stop when:**
+
+- All remaining issues are below the bar: high without a count, medium with one
 - The count has been reached
 
 ## Red Flags
 - Fixing an issue based on code pattern alone without confirming it is real
 - Optimizing without a measurement or a clearly unbounded cost
-- Batching multiple issue fixes into a single change
+- Batching multiple issue fixes into a single commit
 - Skipping `good:good-debug` because "the fix is obvious"
 - Treating architectural root causes as point fixes
 - Fixing low-severity issues when medium-or-higher ones remain unfixed

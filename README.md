@@ -10,13 +10,13 @@ Licensed under the [Apache License 2.0](LICENSE).
 
 | Skill | Invoke with | What it does |
 |-------|------------|--------------|
-| good-developer | `/good:good-developer` | The developer toolkit: all general skills, plus language skills only when working in that language |
+| good-developer | `/good:good-developer` | The developer toolkit: core skills up front, the rest (including language skills) as needed |
 | good-code | `/good:good-code` | Naming, function design, SOLID/KISS/DRY/YAGNI, error handling |
 | good-architecture | `/good:good-architecture` | System decomposition, boundaries, dependency direction, data flow |
 | good-security | `/good:good-security` | OWASP top risks, secrets, auth, defense in depth |
 | good-performance | `/good:good-performance` | Measurement, I/O round trips, complexity, latency, caching |
 | good-robustness | `/good:good-robustness` | Timeouts, safe retries, atomicity, limits, safe rollout |
-| good-quality | `/good:good-quality` | Testing, code review, CI, observability, definition of done |
+| good-quality | `/good:good-quality` | Testing, CI, observability, definition of done |
 | good-writing | `/good:good-writing` | Comments, commit messages, docs, READMEs — plain language |
 | good-debug | `/good:good-debug` | Root cause first, systematic diagnosis before any fix |
 | good-fix | `/good:good-fix` | Minimal complete fixes, test-first, prevent recurrence |

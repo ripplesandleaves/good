@@ -1,26 +1,33 @@
 ---
 name: good-developer
-description: Use when you want to apply the full Good plugin developer toolkit — loads the good plugin skills for writing, designing, securing, planning, reviewing, and debugging software, adding language skills only as needed
+description: Use when you want to apply the full Good plugin developer toolkit — loads the core coding and design skills, and invokes the other planning, debugging, review, writing, and language skills as they are needed
 ---
 
 # Good Developer
 
-Load the complete Good plugin developer toolkit for this session.
+Route each part of the work to the right Good skill.
 
-## Skills Loaded
+## Core Skills: Load Now
 
-By invoking this skill you are committing to apply all of the following Good plugin skills throughout your work:
+Invoke all of these as soon as this skill loads. They apply throughout.
 
-| Skill | Applies when |
+| Skill | Covers |
+|-------|--------|
+| `good:good-code` | Writing or reviewing code at the function/module level |
+| `good:good-architecture` | Designing systems, boundaries, and dependencies |
+| `good:good-security` | Handling input, auth, secrets, data, or external integrations |
+| `good:good-robustness` | Calling anything that can fail, sharing state, or persisting data |
+| `good:good-performance` | Writing or reviewing code where speed, memory, or scale matter |
+| `good:good-quality` | Testing, CI, observability, or defining done |
+
+## General Skills: When the Situation Arises
+
+This skill does not load these. Invoke each one the first time its situation arises, then keep applying it.
+
+| Skill | Invoke when |
 |-------|-------------|
 | `good:good-requirements` | Before designing or building — surface what is actually needed |
 | `good:good-plan` | Before implementing — design the approach and decompose the work |
-| `good:good-architecture` | Designing systems, boundaries, and dependencies |
-| `good:good-code` | Writing or reviewing code at the function/module level |
-| `good:good-security` | Handling input, auth, secrets, data, or external integrations |
-| `good:good-performance` | Writing or reviewing code where speed, memory, or scale matter |
-| `good:good-robustness` | Calling anything that can fail, sharing state, or persisting data |
-| `good:good-quality` | Testing, CI, observability, or defining done |
 | `good:good-debug` | Encountering a bug, failure, or unexpected behavior |
 | `good:good-fix` | Fixing a bug from diagnosis through to verified resolution |
 | `good:good-review` | Reviewing a code change or pull request |
@@ -46,9 +53,7 @@ A language that merely exists in the repository does not count. If a task touche
 
 ## How to Use
 
-Invoke once at the start of a session or task. The general skills remain active for the duration of your work, and you do not need to invoke them individually. Language skills are invoked individually, as above.
-
-When the situation calls for one of the general skills, apply its principles as if you had loaded it directly. Use the skill names in this table to guide you to the right principles for the task at hand.
+Invoke once at the start of a session or task. Having a skill's name in a table is not the same as having its guidance: invoke the skill before applying it.
 
 ## The Standard
 
@@ -71,8 +76,8 @@ These skills together define what "good" looks like for software development:
 ## Red Flags
 
 - Loading a language skill for a language you are not working in
-- Implementing before `good:good-requirements` has surfaced what's actually needed
-- Writing code before `good:good-plan` has made the approach explicit
+- Implementing a non-trivial change before `good:good-requirements` has surfaced what's actually needed
+- Writing non-trivial code before `good:good-plan` has made the approach explicit
 - Applying a fix without `good:good-debug` having found the root cause
 - Merging without `good:good-review` having checked correctness, security, and design
 - Opening a PR without reading your own diff and running the `good:good-pr` checklist

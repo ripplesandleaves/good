@@ -19,7 +19,7 @@ Before decomposing tasks, answer:
 4. **Which approach and why?** Explicit decision with reasoning
 5. **What are the risks?** What could go wrong, and how will you handle it?
 
-Document the decision as an ADR (Architecture Decision Record):
+Record the decision in the plan, in ADR (Architecture Decision Record) form:
 - **Context:** why is this decision being made?
 - **Decision:** what was chosen?
 - **Consequences:** what does this enable, what does it constrain?

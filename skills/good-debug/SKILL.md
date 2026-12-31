@@ -19,7 +19,7 @@ Random fixes waste time and introduce new bugs. A symptom fix is a failure, not 
 
 1. **Read the error completely** — stack traces, line numbers, error codes. They often contain the answer.
 2. **Reproduce it** — can you trigger it reliably? If not, gather more data; don't guess.
-3. **Check recent changes** — `git log`, `git diff`. What changed that could cause this?
+3. **Check recent changes** — `git log`, `git diff`; `git bisect` if it used to work. What changed that could cause this?
 4. **State what you know** — write: "I believe X is happening because Y." If you can't complete this sentence, you need more data.
 
 ### Phase 2: Find the Pattern

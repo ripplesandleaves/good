@@ -16,7 +16,7 @@ Split systems by **responsibility**, not by technical layer.
 - Each component answers clearly: what does it do, how do you use it, what does it depend on?
 - Components communicate through **well-defined interfaces** — change the internals without breaking consumers
 - **Bounded contexts:** name things consistently within a boundary; translate explicitly at boundaries
-- Prefer many small components over few large ones — large components are a signal of mixed concerns
+- Size components by cohesion, not line count — a component you need "and" to describe is mixing concerns
 
 **Monolith vs services:** Start with a monolith. Extract services when you have clear, stable boundaries AND a real operational reason (scale, deployment independence, team autonomy). Never as the first move.
 

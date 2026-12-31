@@ -40,13 +40,13 @@ def process(user):
 | Principle | Rule | Common violation |
 |-----------|------|-----------------|
 | **SRP** | One reason to change | `UserManager` does auth + email + billing |
-| **OCP** | Open to extend, closed to modify | Switch on type instead of polymorphism |
+| **OCP** | Open to extend, closed to modify | The same type-switch copied to many places |
 | **DRY** | One source of truth | Copy-paste with minor variations |
 | **KISS** | Simplest thing that works | Premature abstraction, over-engineering |
 | **YAGNI** | Don't build it until you need it | Generic framework for one use case |
 
 ### Error Handling
-- Validate at system boundaries (user input, external APIs); trust internal code
+- Validate at system boundaries (user input, external APIs); trust in-process calls
 - Fail fast and explicitly — don't silently swallow errors
 - Error messages say what went wrong AND what to do: `"Email required"` not `"Invalid input"`
 - Use typed errors/exceptions over error codes where the language supports it

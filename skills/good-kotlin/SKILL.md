@@ -37,7 +37,7 @@ catch (e: Exception) { log(e) }
 
 ## Types
 
-- No `!!`: use `?:`, `requireNotNull` with a message, or `as?`
+- No `!!`: use `?:` or `requireNotNull` with a message. For casts, prefer `as?` to `as`
 - Java return values have unchecked nullability: declare `T` or `T?` at the boundary
 - `when` over sealed types and enums without `else`, so new cases fail to compile
 - Expose `StateFlow` and `List`, keeping the mutable versions private

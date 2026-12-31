@@ -11,7 +11,7 @@ description: Use when starting a new feature, project, or significant change —
 
 ## The Interview Approach
 
-Ask one question at a time. Go deep before going broad.
+Ask one question at a time. Go deep before going broad. Look up what the code and docs can answer; ask only what could change what gets built, and scale the depth to the size of the change. See `good:good-check` for how to ask.
 
 ### Layer 1: What and Why
 - "What problem does this solve for the user?"
@@ -44,7 +44,7 @@ When the domain involves the following, ask explicitly and flag applicable stand
 | Healthcare / medical | HIPAA (US), GDPR Article 9 (EU) — PHI handling, consent, breach notification |
 | Privacy / personal data | GDPR, CCPA — data minimization, right to erasure, consent |
 | Web / APIs | W3C, IETF RFCs (HTTP, OAuth 2.0, OIDC, JWT) |
-| Accessibility | WCAG 2.1 AA — perceivable, operable, understandable, robust |
+| Accessibility | WCAG 2.2 AA (2.1 AA is the usual legal baseline) — perceivable, operable, understandable, robust |
 | Financial services | SOX, PSD2 (EU), relevant national banking regulation |
 
 Security requirements → see `good:good-security` for the full security checklist.
