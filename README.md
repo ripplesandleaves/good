@@ -6,11 +6,11 @@ Licensed under the [Apache License 2.0](LICENSE).
 
 ## What's Included
 
-17 skills covering the full development lifecycle:
+20 skills covering the full development lifecycle:
 
 | Skill | Invoke with | What it does |
 |-------|------------|--------------|
-| good-developer | `/good:good-developer` | Loads all good plugin skills for software development — the full developer toolkit |
+| good-developer | `/good:good-developer` | The developer toolkit: all general skills, plus language skills only when working in that language |
 | good-code | `/good:good-code` | Naming, function design, SOLID/KISS/DRY/YAGNI, error handling |
 | good-architecture | `/good:good-architecture` | System decomposition, boundaries, dependency direction, data flow |
 | good-security | `/good:good-security` | OWASP top risks, secrets, auth, defense in depth |
@@ -27,6 +27,9 @@ Licensed under the [Apache License 2.0](LICENSE).
 | good-explain | `/good:good-explain` | Plain-language explanations that go deeper step by step |
 | good-rust | `/good:good-rust` | Type-driven design, errors, ownership, unsafe and async |
 | good-go | `/good:good-go` | Errors, concurrency, interfaces, resource safety |
+| good-swift | `/good:good-swift` | Actor reentrancy, concurrency safety, optionals, memory |
+| good-kotlin | `/good:good-kotlin` | Cancellation, structured concurrency, null safety |
+| good-javascript | `/good:good-javascript` | JavaScript and TypeScript: async, runtime validation, language traps |
 
 ## Install
 

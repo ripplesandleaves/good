@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Repository Is
 
-A Claude Code plugin ("good") containing 17 skills that codify high-impact software development best practices, including decisions, explanations, Rust, and Go. Each skill is a Markdown file loaded by Claude Code at invocation time to guide an AI agent's behavior for a specific type of task.
+A Claude Code plugin ("good") containing 20 skills that codify high-impact software development best practices, including decisions, explanations, Rust, Go, Swift, Kotlin, and JavaScript. Each skill is a Markdown file loaded by Claude Code at invocation time to guide an AI agent's behavior for a specific type of task.
 
 ## CI Checks
 
