@@ -17,8 +17,8 @@ description: Use when writing code that handles user input, authentication, auth
 
 ## Top Developer-Introduced Vulnerabilities
 
-### 1. Injection (SQL, Command, LDAP)
-Always use parameterized queries or prepared statements. Never concatenate user input into queries or commands.
+### 1. Injection (SQL, Command, LDAP, Template, Path Traversal)
+Always use parameterized queries or prepared statements. Never concatenate user input into queries, commands, or templates. Resolve file paths and confirm they stay inside the allowed directory.
 ```python
 # ❌
 query = f"SELECT * FROM users WHERE email = '{email}'"
@@ -31,6 +31,7 @@ cursor.execute("SELECT * FROM users WHERE email = %s", (email,))
 - Hash passwords with bcrypt/argon2 (never MD5/SHA1)
 - Enforce MFA for privileged access
 - Invalidate sessions on logout and password change
+- Issue a new session ID at login (prevents session fixation)
 
 ### 3. Sensitive Data Exposure
 - Never log passwords, tokens, PII, or payment data

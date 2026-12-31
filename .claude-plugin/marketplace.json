@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "good",
-      "description": "20 skills codifying high-impact software development best practices: code, architecture, security, quality, writing, debugging, fixing, requirements, planning, review, PRs, codebase audits, decisions, explanations, Rust, Go, Swift, Kotlin, and JavaScript.",
+      "description": "22 skills codifying high-impact software development best practices: code, architecture, security, quality, writing, debugging, fixing, requirements, planning, review, PRs, codebase audits, decisions, explanations, Rust, Go, Swift, Kotlin, JavaScript, performance, and robustness.",
       "author": {
         "name": "Andrea Ross",
         "email": "andrea@ripplesandleaves.ca"

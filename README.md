@@ -6,7 +6,7 @@ Licensed under the [Apache License 2.0](LICENSE).
 
 ## What's Included
 
-20 skills covering the full development lifecycle:
+22 skills covering the full development lifecycle:
 
 | Skill | Invoke with | What it does |
 |-------|------------|--------------|
@@ -14,6 +14,8 @@ Licensed under the [Apache License 2.0](LICENSE).
 | good-code | `/good:good-code` | Naming, function design, SOLID/KISS/DRY/YAGNI, error handling |
 | good-architecture | `/good:good-architecture` | System decomposition, boundaries, dependency direction, data flow |
 | good-security | `/good:good-security` | OWASP top risks, secrets, auth, defense in depth |
+| good-performance | `/good:good-performance` | Measurement, I/O round trips, complexity, latency, caching |
+| good-robustness | `/good:good-robustness` | Timeouts, safe retries, atomicity, limits, safe rollout |
 | good-quality | `/good:good-quality` | Testing, code review, CI, observability, definition of done |
 | good-writing | `/good:good-writing` | Comments, commit messages, docs, READMEs — plain language |
 | good-debug | `/good:good-debug` | Root cause first, systematic diagnosis before any fix |
@@ -22,7 +24,7 @@ Licensed under the [Apache License 2.0](LICENSE).
 | good-plan | `/good:good-plan` | Technical design decisions + task-level implementation planning |
 | good-review | `/good:good-review` | Holistic code review: correctness, security, design, quality |
 | good-pr | `/good:good-pr` | PR readiness, writing clear descriptions, communicating decisions |
-| good-sweep | `/good:good-sweep` | Proactive security and robustness audit — scan, triage, fix top issues |
+| good-sweep | `/good:good-sweep` | Proactive security, performance, and robustness audit — scan, triage, fix top issues |
 | good-check | `/good:good-check` | Deciding with focused questions, options and recommendations |
 | good-explain | `/good:good-explain` | Plain-language explanations that go deeper step by step |
 | good-rust | `/good:good-rust` | Type-driven design, errors, ownership, unsafe and async |

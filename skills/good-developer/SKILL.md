@@ -18,13 +18,15 @@ By invoking this skill you are committing to apply all of the following Good plu
 | `good:good-architecture` | Designing systems, boundaries, and dependencies |
 | `good:good-code` | Writing or reviewing code at the function/module level |
 | `good:good-security` | Handling input, auth, secrets, data, or external integrations |
+| `good:good-performance` | Writing or reviewing code where speed, memory, or scale matter |
+| `good:good-robustness` | Calling anything that can fail, sharing state, or persisting data |
 | `good:good-quality` | Testing, CI, observability, or defining done |
 | `good:good-debug` | Encountering a bug, failure, or unexpected behavior |
 | `good:good-fix` | Fixing a bug from diagnosis through to verified resolution |
 | `good:good-review` | Reviewing a code change or pull request |
 | `good:good-pr` | Preparing or writing a pull request |
 | `good:good-writing` | Writing commit messages, comments, docs, or any developer text |
-| `good:good-sweep` | Auditing an existing codebase for security and robustness issues to fix proactively |
+| `good:good-sweep` | Auditing an existing codebase for security, performance, and robustness issues to fix proactively |
 | `good:good-check` | Facing a decision or unclear direction |
 | `good:good-explain` | Explaining a concept or code |
 
@@ -57,6 +59,8 @@ These skills together define what "good" looks like for software development:
 - Architecture has clean boundaries and an intentional dependency direction
 - Code is readable, focused, and avoids premature abstraction
 - Security is built in, not bolted on
+- Performance work is driven by measurement
+- Failure is expected and handled by design
 - Quality is maintained by tests, review, and observability — not hope
 - Bugs are diagnosed to root cause before any fix is attempted
 - Fixes are minimal, complete, and verified
